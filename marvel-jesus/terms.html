@@ -1,6 +1,23 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terms of Service | Bot Playground Inc.</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css"></head>
-<body><header><nav><a class="brand" href="../index.html"><img src="../logo.png" alt="">Bot Playground Inc.</a><a href="../marvel-jesus/index.html?v=red2">Marvel Jesus</a><a href="../support/index.html">Support</a></nav></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terms of Service | Bot Playground Inc.</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css"><style>
+.bots{position:relative;color:white;z-index:10}
+.bots summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:8px 0;font-weight:600}
+.bots summary::-webkit-details-marker{display:none}
+.bots summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.bots[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.bots[open] summary,.bots summary:hover{color:var(--red,#48e9ef)}
+.bots>div{position:absolute;top:calc(100% + 6px);right:-12px;min-width:185px;max-height:55vh;overflow:auto;padding:6px;border:1px solid #ffffff30;border-radius:12px;background:#151b2b;box-shadow:0 12px 32px #0007}
+.bots a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:7px;font-weight:600}
+.bots a:before{content:"";width:9px;height:9px;border-radius:50%;background:#E62E34}
+.bots a:hover,.bots a:focus-visible{color:white;background:#ffffff18;text-decoration:none}
+@media(max-width:760px){.bots>div{left:0;right:auto}}
+</style></head>
+<body><header><nav><a class="brand" href="../index.html"><img src="../logo.png" alt="">Bot Playground Inc.</a><details class="bots"><summary>Bots</summary><div><a href="../marvel-jesus/index.html?v=bots1">Marvel Jesus</a></div></details><a href="../support/index.html">Support</a></nav></header><script>
+const menu=document.querySelector('.bots');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+</script>
 <main><div class="legal"><b>MARVEL JESUS</b> · <small>Last updated · December 14, 2026</small><h1>Terms of Service</h1><p class="intro">These terms apply when you install, configure, or use Marvel Jesus, an independent Discord bot operated by Marvel Jesus Bot Team.</p>
 <section><h2>Who can use the bot</h2><p>You must meet the minimum age for Discord in your country and follow the <a href="https://discord.com/terms">Discord Terms of Service</a>, <a href="https://discord.com/guidelines">Community Guidelines</a>, applicable laws, and the rules of your server. If you need a parent or guardian’s permission, get it before using the bot. If you disagree with these terms, do not use the bot.</p></section>
 <section><h2>What the bot does</h2><p>Marvel Jesus offers trivia, quote games, leaderboards, leveling, rank roles, music playback, AI replies, and server utilities. Features depend on server settings and permissions. XP, points, and ranks are for entertainment. They have no cash value and cannot be redeemed for money.</p></section>

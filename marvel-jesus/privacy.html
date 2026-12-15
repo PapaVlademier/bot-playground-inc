@@ -1,6 +1,23 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy | Bot Playground Inc.</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css"></head>
-<body><header><nav><a class="brand" href="../index.html"><img src="../logo.png" alt="">Bot Playground Inc.</a><a href="../marvel-jesus/index.html?v=red2">Marvel Jesus</a><a href="../support/index.html">Support</a></nav></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy | Bot Playground Inc.</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css"><style>
+.bots{position:relative;color:white;z-index:10}
+.bots summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:8px 0;font-weight:600}
+.bots summary::-webkit-details-marker{display:none}
+.bots summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.bots[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.bots[open] summary,.bots summary:hover{color:var(--red,#48e9ef)}
+.bots>div{position:absolute;top:calc(100% + 6px);right:-12px;min-width:185px;max-height:55vh;overflow:auto;padding:6px;border:1px solid #ffffff30;border-radius:12px;background:#151b2b;box-shadow:0 12px 32px #0007}
+.bots a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:7px;font-weight:600}
+.bots a:before{content:"";width:9px;height:9px;border-radius:50%;background:#E62E34}
+.bots a:hover,.bots a:focus-visible{color:white;background:#ffffff18;text-decoration:none}
+@media(max-width:760px){.bots>div{left:0;right:auto}}
+</style></head>
+<body><header><nav><a class="brand" href="../index.html"><img src="../logo.png" alt="">Bot Playground Inc.</a><details class="bots"><summary>Bots</summary><div><a href="../marvel-jesus/index.html?v=bots1">Marvel Jesus</a></div></details><a href="../support/index.html">Support</a></nav></header><script>
+const menu=document.querySelector('.bots');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+</script>
 <main><div class="legal"><b>MARVEL JESUS</b> · <small>Last updated · December 14, 2026</small><h1>Privacy Policy</h1><p class="intro">Marvel Jesus Bot Team operates Marvel Jesus on Discord. This policy explains what happens when a server enables the bot, including when members earn XP without running a command.</p>
 <section><h2>Server activity and saved records</h2><p>The bot uses Discord server, user, channel, and role IDs to apply permissions and settings. It saves server configuration, custom ranks, reward role IDs, game scores, XP totals, and the timestamp of the last message that earned XP. Message XP uses activity and eligibility information. The leveling record does not include message text.</p></section>
 <section><h2>What other people can see</h2><p>Members with access to a channel may see command results, AI replies, level announcements, rankings, and music requests. Members can look up another member’s level. Discord roles awarded for ranks can also be visible. Server administrators control which features and channels are available.</p></section>
