@@ -1,4 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support | Bot Playground Inc.</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css"></head>
-<body><header><nav><a class="brand" href="../index.html"><img src="../logo.png" alt="">Bot Playground Inc.</a><a href="../marvel-jesus/index.html?v=red2">Marvel Jesus</a><a href="../support/index.html">Support</a></nav></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support | Bot Playground Inc.</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css"><style>
+.bots{position:relative;color:white;z-index:10}
+.bots summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:8px 0;font-weight:600}
+.bots summary::-webkit-details-marker{display:none}
+.bots summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.bots[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.bots[open] summary,.bots summary:hover{color:var(--red,#48e9ef)}
+.bots>div{position:absolute;top:calc(100% + 6px);right:-12px;min-width:185px;max-height:55vh;overflow:auto;padding:6px;border:1px solid #ffffff30;border-radius:12px;background:#151b2b;box-shadow:0 12px 32px #0007}
+.bots a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:7px;font-weight:600}
+.bots a:before{content:"";width:9px;height:9px;border-radius:50%;background:#E62E34}
+.bots a:hover,.bots a:focus-visible{color:white;background:#ffffff18;text-decoration:none}
+@media(max-width:760px){.bots>div{left:0;right:auto}}
+</style></head>
+<body><header><nav><a class="brand" href="../index.html"><img src="../logo.png" alt="">Bot Playground Inc.</a><details class="bots"><summary>Bots</summary><div><a href="../marvel-jesus/index.html?v=bots1">Marvel Jesus</a></div></details><a href="../support/index.html">Support</a></nav></header><script>
+const menu=document.querySelector('.bots');
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+</script>
 <main><section class="intro"><b>BOT PLAYGROUND INC.</b><h1>Get <em>support</em></h1><p>For help with a command, tell us which bot you used, what you tried, and what happened.</p><a class="btn" href="https://discord.gg/XZqM4HX8gU">Join the support Discord ↗</a></section><article><h2>Private reports and data requests</h2><p>Email <a href="mailto:botplaygroundinc@gmail.com">botplaygroundinc@gmail.com</a> for privacy questions, corrections, deletion requests, or abuse reports. For data requests, include your Discord user ID and the server ID if known. Never send passwords or bot tokens.</p></article></main><footer><nav><strong>Bot Playground Inc.</strong><a href="../marvel-jesus/terms.html">Terms of Service</a><a href="../marvel-jesus/privacy.html">Privacy Policy</a><a href="https://discord.gg/XZqM4HX8gU">Support Discord ↗</a></nav><small>Independent fan project. No affiliation with Discord, Marvel, or Disney.</small></footer></body></html>
